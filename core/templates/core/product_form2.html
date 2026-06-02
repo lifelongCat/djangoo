@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+{% if is_edit %}Редактирование товара{% else %}Добавление товара{% endif %}
+{% endblock %}
+
+{% block h1 %}
+{% if is_edit %}Редактирование товара: {{ object.article }}{% else %}Новый товар{% endif %}
+{% endblock %}
+
+{% block content %}
+<div>
+    <a href="{% url 'product_list' %}" class="btn-secondary">← Назад к списку</a>
+</div>
+<br>
+<div>
+    <p>
+        <strong>ID:</strong>
+        {% if is_edit %}
+        <input type="text" value="{{ object.pk }}" readonly style="background: #eee; border: 1px solid #ccc; padding: 3px 6px;">
+        {% else %}
+        <input type="text" value="{{ next_id }}" disabled style="background: #eee; border: 1px solid #ccc; padding: 3px 6px; color: #888;" title="Предварительный ID — присваивается автоматически">
+        {% endif %}
+    </p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Сохранить</button>
+    </form>
+</div>
+{% endblock %}
